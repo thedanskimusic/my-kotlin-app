@@ -8,6 +8,9 @@
 plugins {
     // Apply the org.jetbrains.kotlin.jvm Plugin to add support for Kotlin.
     alias(libs.plugins.kotlin.jvm)
+    
+    // Kotlinx serialization for JSON
+    kotlin("plugin.serialization") version "2.2.20"
 
     // Apply the application plugin to add support for building a CLI application in Java.
     application
@@ -29,6 +32,12 @@ dependencies {
 
     // This dependency is used by the application.
     implementation(libs.guava)
+    
+    // Ktor server dependencies
+    implementation("io.ktor:ktor-server-core:2.3.12")
+    implementation("io.ktor:ktor-server-netty:2.3.12")
+    implementation("io.ktor:ktor-server-content-negotiation:2.3.12")
+    implementation("io.ktor:ktor-serialization-kotlinx-json:2.3.12")
 }
 
 // Apply a specific Java toolchain to ease working on different environments.
