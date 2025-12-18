@@ -39,6 +39,9 @@ dependencies {
     implementation("io.ktor:ktor-server-content-negotiation:2.3.12")
     implementation("io.ktor:ktor-serialization-kotlinx-json:2.3.12")
     
+    // Explicit kotlinx-serialization for better IDE support
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.3")
+    
     // Ktor test dependencies
     testImplementation("io.ktor:ktor-server-test-host:2.3.12")
     testImplementation("io.ktor:ktor-client-content-negotiation:2.3.12")
