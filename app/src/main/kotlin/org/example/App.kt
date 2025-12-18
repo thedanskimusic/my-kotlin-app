@@ -12,16 +12,18 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class Message(val message: String, val timestamp: Long = System.currentTimeMillis())
 
+fun Application.module() {
+    install(ContentNegotiation) {
+        json()
+    }
+    
+    routing {
+        get("/api/hello") {
+            call.respond(Message("Hello from Kotlin!"))
+        }
+    }
+}
+
 fun main() {
-    embeddedServer(Netty, port = 8080) {
-        install(ContentNegotiation) {
-            json()
-        }
-        
-        routing {
-            get("/api/hello") {
-                call.respond(Message("Hello from Kotlin!"))
-            }
-        }
-    }.start(wait = true)
+    embeddedServer(Netty, port = 8080, module = Application::module).start(wait = true)
 }
